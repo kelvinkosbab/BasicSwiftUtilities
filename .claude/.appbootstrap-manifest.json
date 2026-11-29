@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "installed_at": "2026-11-09T04:46:24Z",
-  "bundle_commit": "d80ee3d6baa7551b7749e69278dbbe9ec640b2b4",
+  "installed_at": "2026-11-29T23:06:32Z",
+  "bundle_commit": "748c20323bf0d9b15cb8c8c4183921c29c41884c",
   "bundle": {
-    "path": "",
-    "repo": "https://github.com/kelvinkosbab/appbootstrapai"
+    "path": "/tmp/claude-0/-home-user/f76efed0-822a-553e-91f0-0e40822ae2b7/scratchpad/AppBootstrapAI",
+    "repo": "https://github.com/kelvinkosbab/AppBootstrapAI.git"
   },
   "selection": {
     "platform": "apple",
@@ -21,7 +21,7 @@
       "phone",
       "tablet"
     ],
-    "features_input": "core,concurrency,ui,testing,docs,error-handling,packaging,logging,localization,linting,memory-storage,performance,persistence",
+    "features_input": "core,concurrency,ui,testing,docs,error-handling,packaging,logging,localization,linting,memory-storage,performance,persistence,library",
     "features_resolved": [
       "core",
       "concurrency",
@@ -551,7 +551,7 @@
       "path": ".claude/skills/swift-package-pro/references/versioning.md",
       "type": "skill-file",
       "category": "packaging",
-      "sha256": "51fc363f28fcfba42ae00176c0896dbe583979a78048b7c1f14ac1e848d43668",
+      "sha256": "a1e681006c238ab79f259fae29e9134b16200ecc577cd3a4acfd5cf396755bdf",
       "skill": "swift-package-pro"
     },
     {
@@ -621,7 +621,7 @@
       "path": ".claude/skills/swift-testing-pro/references/test-strategy.md",
       "type": "skill-file",
       "category": "testing",
-      "sha256": "59ae487fd1d9cc1e03aba57bc20470d9ca1dcbc9e452c0e4a4df506c5a788d7f",
+      "sha256": "ea48e24d58258925bcd1f3e302d48ce4c22ab46fb492da3e5920946e5c66aba3",
       "skill": "swift-testing-pro"
     },
     {
@@ -865,7 +865,7 @@
       "path": ".claude/rules/ai-steering-files.md",
       "type": "rule",
       "category": "core",
-      "sha256": "21a5bdc82b8193f6ceae09efa86466f9c70806643679f14235129d0b38575b65"
+      "sha256": "012ac06d0b41af2dbb6ad8a7f329272e47c67aa0b631f384c6009de037ab3d94"
     },
     {
       "path": ".claude/rules/apple-accessibility-best-practices.md",
@@ -907,13 +907,13 @@
       "path": ".claude/rules/apple-linting-strategy.md",
       "type": "rule",
       "category": "linting",
-      "sha256": "3441c01e08ce17a9cd5502b92c9eae670bdec0a37845e7598ec10394b468095f"
+      "sha256": "a7b11931a909106e254755f122f4cd8b5ada1456daaad63ade3bfd606de981fc"
     },
     {
       "path": ".claude/rules/apple-localization-best-practices.md",
       "type": "rule",
       "category": "localization",
-      "sha256": "8c3c8153043b42cd8f3fde931858b5aec1a46739678491dfb700bd926603028f"
+      "sha256": "de86ccccad17cd2cf51d596207c43f88bc58085fd1aba4626530da014c051aee"
     },
     {
       "path": ".claude/rules/apple-logging-strategy.md",
@@ -973,7 +973,7 @@
       "path": ".claude/rules/apple-testing-strategy.md",
       "type": "rule",
       "category": "testing",
-      "sha256": "fa39d133909805aaccda76815295f8ed4ca68242746a088b03f9214d764915c7"
+      "sha256": "6398fb561a97f41d5a8c542bb5b85bbae9fe5390079e72c1983b461e78f0c4f1"
     },
     {
       "path": ".claude/rules/concise-comments-and-commits.md",
@@ -998,6 +998,117 @@
       "type": "agent-command",
       "category": "-",
       "sha256": "4fea7fc05f91f5ec726df711f9ab6a0e9973e34c71c0d33de05582aae3d3476d"
+    },
+    {
+      "path": ".claude/rules/apple-library-authoring.md",
+      "type": "rule",
+      "category": "library",
+      "sha256": "8f07d1569dd4b3535095b8aa78a529e067d6931064be768c7089fe3d57559484"
+    },
+    {
+      "path": ".claude/skills/flaky-tests-pro/SKILL.md",
+      "type": "skill-file",
+      "category": "testing",
+      "sha256": "387aa01410c64790e9226907e68f28ea2dc4ca960e768fa1582ae1b2cf74dbb8",
+      "skill": "flaky-tests-pro"
+    },
+    {
+      "path": ".claude/skills/flaky-tests-pro/references/android.md",
+      "type": "skill-file",
+      "category": "testing",
+      "sha256": "5b1f5516e8f57b9887383756b740f779d7192a9fce1779c71c0683984e848214",
+      "skill": "flaky-tests-pro"
+    },
+    {
+      "path": ".claude/skills/flaky-tests-pro/references/apple.md",
+      "type": "skill-file",
+      "category": "testing",
+      "sha256": "4285c3ebf2af31484280c4c3ab697d82a5d628596df59a44208e80531b03f02b",
+      "skill": "flaky-tests-pro"
+    },
+    {
+      "path": ".claude/skills/flaky-tests-pro/references/causes-and-fixes.md",
+      "type": "skill-file",
+      "category": "testing",
+      "sha256": "638a8acd06375230ee84c5c2a8a4371e6bdb9b79bf87bee8a0ec177fd90b3e56",
+      "skill": "flaky-tests-pro"
+    },
+    {
+      "path": ".claude/skills/flaky-tests-pro/references/ci-policy.md",
+      "type": "skill-file",
+      "category": "testing",
+      "sha256": "b8b8797c2e95b569836430708e240e9ac098408d340dbe9b9d2af12260db8e84",
+      "skill": "flaky-tests-pro"
+    },
+    {
+      "path": ".claude/skills/linting-pro/SKILL.md",
+      "type": "skill-file",
+      "category": "linting",
+      "sha256": "5fc0fe10981ceb486ae2a5091fbd45cce9b35d9ad5157510fe94a47f493abe40",
+      "skill": "linting-pro"
+    },
+    {
+      "path": ".claude/skills/linting-pro/references/android-lint-tools.md",
+      "type": "skill-file",
+      "category": "linting",
+      "sha256": "957207394e06384b0b3cde96cda2bb42cb42bc0ba627e8c09cb536496167bf6e",
+      "skill": "linting-pro"
+    },
+    {
+      "path": ".claude/skills/linting-pro/references/swiftlint.md",
+      "type": "skill-file",
+      "category": "linting",
+      "sha256": "28d5c5006bd5cbf7d8796c3619e4decb5e584b469dd86bac34fbc89e9f2cac30",
+      "skill": "linting-pro"
+    },
+    {
+      "path": ".claude/skills/localization-pro/SKILL.md",
+      "type": "skill-file",
+      "category": "localization",
+      "sha256": "703558a5ccded4cdde32a54c1a3dca63993cceeac9958ee3cd9b05ff427e3b71",
+      "skill": "localization-pro"
+    },
+    {
+      "path": ".claude/skills/localization-pro/references/android.md",
+      "type": "skill-file",
+      "category": "localization",
+      "sha256": "3fe6b0f9b7fe0caea2454d8b47d7a9421382776d83c60442d627d668ee5a8a3a",
+      "skill": "localization-pro"
+    },
+    {
+      "path": ".claude/skills/localization-pro/references/apple.md",
+      "type": "skill-file",
+      "category": "localization",
+      "sha256": "1d9cd59b57e047a17f9114ffd5561270c21fa6426f7ab30c01ec2f89a874bbc9",
+      "skill": "localization-pro"
+    },
+    {
+      "path": ".claude/skills/swift-library-pro/SKILL.md",
+      "type": "skill-file",
+      "category": "library",
+      "sha256": "3e576599a0a2d17707461db29675af4eebc63c5b80ee6d2a760223e376d8fc3f",
+      "skill": "swift-library-pro"
+    },
+    {
+      "path": ".claude/skills/swift-library-pro/references/api-stability.md",
+      "type": "skill-file",
+      "category": "library",
+      "sha256": "ae6f7b9d70f129db67b7d295c5121fabc670f33d7e5845f061e13a897d3cc8b8",
+      "skill": "swift-library-pro"
+    },
+    {
+      "path": ".claude/skills/swift-library-pro/references/binary-distribution.md",
+      "type": "skill-file",
+      "category": "library",
+      "sha256": "2cdb5345d7a123b3ff0f8c8bbdf47ae606dd5242e38954b8a26024fc337ea61e",
+      "skill": "swift-library-pro"
+    },
+    {
+      "path": ".claude/skills/swift-library-pro/references/ci-and-release.md",
+      "type": "skill-file",
+      "category": "library",
+      "sha256": "c7233015d8509016aa449c5529a08e573cae0568f1de94d1d39f72ca094b7fef",
+      "skill": "swift-library-pro"
     }
   ],
   "mcps_installed": []

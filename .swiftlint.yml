@@ -1,7 +1,8 @@
 # SwiftLint configuration for BasicSwiftUtilities.
 #
-# Lives at the package root so the SPM build-tool plugin and any local
-# `swiftlint` invocation pick it up automatically.
+# Lives at the package root so the CI lint job and any local `swiftlint`
+# invocation pick it up automatically. There's no build-tool plugin: it would
+# make every consumer of this package resolve and trust SwiftLint.
 #
 # Per the apple-linting-strategy rule:
 #   - Tier 1 (correctness) rules are opt-in here — they're the highest-value
@@ -20,6 +21,7 @@ included:
   - CoreUIKit
   - CoreStorage
   - LocalNetworkMonitor
+  - LocalNetworkMonitorTesting
   - RunMode
 
 excluded:
@@ -65,8 +67,8 @@ opt_in_rules:
   - vertical_parameter_alignment_on_call
 
 # Analyzer rules (require `swiftlint analyze` + a compiler log). Listed here
-# for the day we wire up a `swiftlint analyze` CI step; they don't run via
-# the build-tool plugin.
+# for the day we wire up a `swiftlint analyze` CI step; `swiftlint lint`
+# doesn't run them.
 analyzer_rules:
   - unused_import
   - unused_declaration

@@ -13,14 +13,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **LocalNetworkMonitor** module — Wi-Fi / wired Ethernet reachability
   monitor backed by `Network.framework`'s `NWPathMonitor`. Wraps the
   framework callback in an `AsyncStream` so consumers stay in pure
-  Swift Concurrency. Ships with a `LocalNetworkMonitorProtocol`,
-  the `LocalNetworkMonitor` production type, and a
-  `MockLocalNetworkMonitor` for tests and previews.
-- **SwiftLint** via `SwiftLintPlugins` as a build-tool plugin on every
-  source target. Conservative starter config in `.swiftlint.yml` with
-  high-value opt-in rules (`empty_count`, `first_where`, `explicit_init`,
-  `sorted_imports`, `redundant_type_annotation`, etc.). Per the
-  apple-linting-strategy rule.
+  Swift Concurrency. Ships with a `LocalNetworkMonitorProtocol` and
+  the `LocalNetworkMonitor` production type.
+- **LocalNetworkMonitorTesting** product with `MockLocalNetworkMonitor`
+  for tests and previews, kept out of the production module so apps
+  don't ship a test double.
+- **SwiftLint** config in `.swiftlint.yml`, enforced by a strict CI job.
+  Conservative starter config with high-value opt-in rules
+  (`empty_count`, `first_where`, `explicit_init`, `sorted_imports`,
+  `redundant_type_annotation`, etc.). There's no build-tool plugin, so
+  consumers of the package don't resolve or have to trust SwiftLint.
 
 ### Changed
 - `Spacing` is now a caseless `enum` (was an empty `struct`) to prevent

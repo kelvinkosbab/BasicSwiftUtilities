@@ -19,6 +19,7 @@ Developed by Kelvin Kosbab — kelvin.kosbab@kozinga.net
 | **CoreUIKit** | UIKit view controllers, presentation helpers, color utilities, and font registration |
 | **CoreStorage** | CoreData helpers and a lightweight disk-backed key-value store |
 | **LocalNetworkMonitor** | Wi-Fi / Ethernet reachability monitor for mDNS-based discovery flows |
+| **LocalNetworkMonitorTesting** | `MockLocalNetworkMonitor` for tests and previews; add it to test targets only |
 | **RunMode** | Detect whether the current process is the main app, unit tests, or UI tests |
 
 **Platform Support:**

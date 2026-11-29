@@ -20,8 +20,8 @@ jobs:
   lint:
     name: SwiftLint (strict)
     runs-on: ubuntu-latest
-    # Pinned to the same SwiftLint version as the SwiftLintPlugins
-    # dependency in Package.swift. The official image ships SourceKit, so
+    # This job is the only lint gate (there's no build-tool plugin), so the
+    # SwiftLint version is pinned here. The official image ships SourceKit, so
     # rules that need it (e.g. literal_expression_end_indentation) run too.
     container:
       image: ghcr.io/realm/swiftlint:0.63.2

@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `LocalizedStringResource.plainText` in **Core** — the localized value with
+  its Markdown parsed out, for `.help(_:)` and other APIs that need unstyled
+  text.
 - **LocalNetworkMonitor** module — Wi-Fi / wired Ethernet reachability
   monitor backed by `Network.framework`'s `NWPathMonitor`. Wraps the
   framework callback in an `AsyncStream` so consumers stay in pure

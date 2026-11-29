@@ -63,6 +63,8 @@ Provides logging, retry strategies, and background task management.
   linear, constant, custom) with jitter. See `RetryStrategy`.
 - **Background Tasks** — `LongRunningTaskOrchestrator` registers tasks that should continue
   when the app enters the background.
+- **Plain Text** — `LocalizedStringResource.plainText` resolves a catalog string without its
+  Markdown, for `.help(_:)` and other APIs that need unstyled text.
 
 For details see [Core's Documentation](./Core/Sources/Documentation.docc/Documentation.md).
 

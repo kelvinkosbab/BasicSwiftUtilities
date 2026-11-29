@@ -32,3 +32,9 @@ See ``RetryStrategy`` for specific details.
 ``LongRunningTaskOrchestrator`` provides a simple way to register tasks that should continue
 if the app enters the background. Tasks are declared to the OS and will be given the opportunity
 to finish with helpful logging on the result of the background operation.
+
+## Plain Text
+
+`LocalizedStringResource.plainText` resolves a catalog string with its inline Markdown parsed
+out. Use it where an API needs unstyled text, such as SwiftUI's `.help(_:)`, VoiceOver
+announcements, and notification bodies.

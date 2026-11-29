@@ -4,15 +4,18 @@
 //  Copyright © Kozinga. All rights reserved.
 //
 
+public import LocalNetworkMonitor
+
 // MARK: - MockLocalNetworkMonitor
 
-/// Mock implementation of ``LocalNetworkMonitorProtocol`` for tests
-/// and SwiftUI previews. Connectivity state is settable so a test can
+/// Mock implementation of `LocalNetworkMonitorProtocol` for tests
+/// and SwiftUI previews. Ships in the `LocalNetworkMonitorTesting`
+/// product so test doubles stay out of production builds. Connectivity state is settable so a test can
 /// simulate joining / leaving a local network without involving
 /// `NWPathMonitor` or the OS network stack.
 ///
 /// Setting ``isOnLocalNetwork`` synchronously fires
-/// ``LocalNetworkMonitorDelegate/localNetworkMonitor(didChangeIsOnLocalNetwork:)``
+/// `LocalNetworkMonitorDelegate.localNetworkMonitor(didChangeIsOnLocalNetwork:)`
 /// on the registered delegate when the value differs from the
 /// previous one — same external contract as the production monitor,
 /// just without the async path-monitor hop.

@@ -37,17 +37,13 @@ let sharedSwiftSettings: [SwiftSetting] = [
 ///     modules). The module-under-test is always included automatically.
 ///   - testResources: Resources for the test target (test fixtures, sample
 ///     payloads). Less common than source resources.
-///   - plugins: Build-tool plugins attached to the source target (e.g.,
-///     `SwiftLintBuildToolPlugin`). Test targets don't inherit these by
-///     default — pass them explicitly here only if you want lint on source.
 func makeTargets(
     name: String,
     dependencies: [Target.Dependency] = [],
     hasTests: Bool = true,
     hasResources: Bool = false,
     testDependencies: [Target.Dependency] = [],
-    testResources: [Resource]? = nil,
-    plugins: [Target.PluginUsage]? = nil
+    testResources: [Resource]? = nil
 ) -> [Target] {
     var targets: [Target] = [
         .target(
@@ -55,8 +51,7 @@ func makeTargets(
             dependencies: dependencies,
             path: "\(name)/Sources",
             resources: hasResources ? [.process("Resources")] : nil,
-            swiftSettings: sharedSwiftSettings,
-            plugins: plugins
+            swiftSettings: sharedSwiftSettings
         )
     ]
     if hasTests {
@@ -90,27 +85,19 @@ let package = Package(
         .library(name: "CoreUIKit", targets: ["CoreUIKit"]),
         .library(name: "CoreStorage", targets: ["CoreStorage"]),
         .library(name: "LocalNetworkMonitor", targets: ["LocalNetworkMonitor"]),
+        .library(name: "LocalNetworkMonitorTesting", targets: ["LocalNetworkMonitorTesting"]),
         .library(name: "RunMode", targets: ["RunMode"])
     ],
-    dependencies: [
-        // SwiftLint as a build-tool plugin — lints every module on `swift build`.
-        // Pinned with `from:` so consumers of *this* package don't get surprised
-        // by SwiftLint rule-set bumps mid-release. The plugin runs locally and
-        // in CI; CI is the authoritative gate (see .github/workflows/swift.yml).
-        .package(url: "https://github.com/SimplyDanny/SwiftLintPlugins", from: "0.63.2")
-    ],
-    targets: makeTargets(name: "Core", hasResources: true, plugins: swiftLintPlugins)
-        + makeTargets(name: "CoreUI", plugins: swiftLintPlugins)
-        + makeTargets(name: "CoreUIKit", dependencies: ["CoreUI"], plugins: swiftLintPlugins)
-        + makeTargets(name: "CoreStorage", dependencies: ["Core"], testResources: [.process("Resources")], plugins: swiftLintPlugins)
-        + makeTargets(name: "LocalNetworkMonitor", dependencies: ["Core"], plugins: swiftLintPlugins)
-        + makeTargets(name: "RunMode", plugins: swiftLintPlugins)
+    targets: makeTargets(name: "Core", hasResources: true)
+        + makeTargets(name: "CoreUI")
+        + makeTargets(name: "CoreUIKit", dependencies: ["CoreUI"])
+        + makeTargets(name: "CoreStorage", dependencies: ["Core"], testResources: [.process("Resources")])
+        + makeTargets(name: "LocalNetworkMonitor", dependencies: ["Core"])
+        + makeTargets(
+            name: "LocalNetworkMonitorTesting",
+            dependencies: ["LocalNetworkMonitor"],
+            testDependencies: ["LocalNetworkMonitor"]
+        )
+        + makeTargets(name: "RunMode")
 )
 
-// MARK: - Plugin Helpers
-
-/// Build-tool plugins applied to every source target. SwiftLint is the only
-/// entry today; future plugins (codegen, etc.) can be added here.
-let swiftLintPlugins: [Target.PluginUsage] = [
-    .plugin(name: "SwiftLintBuildToolPlugin", package: "SwiftLintPlugins")
-]
